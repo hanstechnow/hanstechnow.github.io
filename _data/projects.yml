@@ -14,7 +14,7 @@
   name: TradeScore
   type: personal
   featured: true
-  stack: [Python, FastAPI, SQLite, Pandas, ECharts]
+  stack: [Python, FastAPI, SQLite, Pandas / NumPy, Multi-Agent / ReAct, ECharts]
 - key: llm-reasoning
   group: research
   type: grant

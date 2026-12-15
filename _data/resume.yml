@@ -39,7 +39,7 @@ zh:
   position: 全栈开发实习生
   period: 2026.01
   summary: 带领三人小组开发 AlayaVis 监控平台，协调跨组接口联调。负责订阅 Redis Pub/Sub 事件，通过 WebSocket 将推理链路实时推送到前端，用 Vue 3 和 ECharts 展示模块拓扑与调用耗时。修复 Redis 路由问题，将页面从模拟数据切换到真实事件流。
-  tradescore: 独立开发跨券商交易复盘系统。统一两种券商报表，用 FIFO 还原成交批次，分别核对费用、分红与持仓成本，并可视化回撤和基准表现。
+  tradescore: 独立架构并持续迭代的本地投研与复盘系统（Python / FastAPI / SQLite）。支持中信交割单与 IBKR Flex 自动对账及 FIFO 核算；搭建 833 万+ 条本地二进制日线研究库（SHA-256 增量校验），实现因子暴露、四项盈亏拆解与 362 万窗口级 NumPy 相似走势检索；设计“先算数、再推理”的多 Agent 决策流水线与有限 ReAct 工作流运行时（工具白名单、代码级风险一票否决、断点恢复与事后行情验证），并集成隔离环境 PP-OCRv5 财报解析、飞书机器人与 GitHub Actions 定时任务。
   demo: Agent 调用链分析 · 本站交互演示
 en:
   education: Education
@@ -52,5 +52,5 @@ en:
   position: Full-stack development intern
   period: Jan 2026
   summary: Led a team of three building AlayaVis. Implemented Redis Pub/Sub subscriptions and a WebSocket server to stream trace and span events to a Vue 3 and ECharts service map. Fixed a Redis routing issue to switch the dashboard from mock data to live inference traces.
-  tradescore: Built a trade analysis tool for two brokerage statement formats. Matched lots using FIFO, reconciled fees, dividends and cost basis, and visualized drawdowns and benchmark comparisons.
+  tradescore: Solo-architected local-first trading review and quant research platform (Python, FastAPI, SQLite). Automated CITIC/IBKR ingestion and FIFO accounting; built an 8.3M-bar local binary market research store with SHA-256 incremental sync, factor exposure scoring, 4-term P&L decomposition, and 3.62M-window NumPy pattern retrieval; designed a deterministic-first multi-agent pipeline and bounded ReAct workflow runtime (whitelisted tools, hard code-level risk veto, checkpoint resume, post-hoc verification) plus isolated PP-OCRv5 filing OCR, a Feishu bot, and GitHub Actions automation.
   demo: Agent trace analysis · Portfolio demo

@@ -149,6 +149,8 @@ footer { gap:24px; min-height:110px; border-top:1px solid var(--line); margin-to
 .case-meta { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px 24px; padding:16px 20px; background:var(--paper); border:1px solid var(--line); border-radius:10px; font-size:14.5px }
 .case-meta dt { font-size:12.5px; color:var(--muted); margin-bottom:2px }
 .case-meta dd { color:var(--ink); font-weight:500 }
+.case-meta a { color:var(--blue) }
+.case-meta a:hover { text-decoration:underline; text-underline-offset:4px }
 .case-media { margin:28px 0 6px }
 .case-media img { width:100%; border-radius:10px; border:1px solid var(--line) }
 .case-media figcaption { text-align:center; margin-top:8px; font-size:13px; color:var(--muted) }
@@ -294,8 +296,8 @@ footer { gap:24px; min-height:110px; border-top:1px solid var(--line); margin-to
 @media print {
   .mast,footer,.skip,button,.cv-head button,.cv .icon,.demo,.trace-lab { display:none }
   .wrap { width:100%; max-width:none }
-  .cv:lang(zh) { font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:11pt; line-height:1.58 }
-  .cv:lang(zh) section { padding:11px 0 }
+  .cv:lang(zh) { font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:11pt; line-height:1.45 }
+  .cv:lang(zh) section { padding:8px 0 }
   .cv { margin:0; font-size:10pt; line-height:1.43 }
   .cv-head { display:flex; gap:14px; margin-bottom:18px }
   .cv .portrait { width:68px }

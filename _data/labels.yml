@@ -2,7 +2,7 @@ zh:
   name: 黄思潮
   language: English
   role: 北京理工大学 · 人工智能硕士在读
-  intro: 本科毕业于华南师范大学软件工程，目前在北理工读研。平时主要写后端服务和 AI / Agent 相关工程工具——从帮团队排查 Agent 耗时的实时监控，到给自己写跨券商交易复盘系统，喜欢把复杂系统里不好排查、算不清楚的问题做成顺手的工具。
+  intro: 本科毕业于华南师范大学软件工程，目前在北理工读研。平时主要写后端服务和 AI / Agent 工程系统——从实习时带队做的实时推理链路监控，到自己持续迭代的本地量化复盘与多 Agent 投研平台，喜欢把复杂系统里不好排查、算不清楚的问题做成可靠顺手的工具。
   focus: 后端开发 · AI / Agent 工程
   cv: 查看简历
   selected: 代表工程项目
@@ -20,6 +20,7 @@ zh:
   projects: 作品集
   writing: 博客
   tech: 技术栈
+  repo: 代码仓库
   contribution: 我的角色
   print: 打印或保存 PDF
   back: 回到顶部
@@ -38,7 +39,7 @@ en:
   name: Sichao Huang
   language: 中文
   role: Master’s student in AI · Beijing Institute of Technology
-  intro: Software Engineering graduate from SCNU, now pursuing a Master’s in AI at BIT. I focus on backend development and AI/Agent engineering—from live trace monitoring for multi-module agents to personal trade reconciliation tools. I like turning messy debugging and data problems into clear, reliable software.
+  intro: Software Engineering graduate from SCNU, now pursuing a Master’s in AI at BIT. I focus on backend services and AI/Agent engineering—from leading a live inference trace dashboard during my internship to iterating on my own local-first quant review and multi-agent research platform. I like turning messy debugging and data problems into reliable software.
   focus: Backend Development · AI & Agent Systems
   cv: View résumé
   selected: Featured Engineering Work
@@ -56,6 +57,7 @@ en:
   projects: Projects
   writing: Blog
   tech: Stack
+  repo: Repository
   contribution: Role
   print: Print / Save PDF
   back: Back to top

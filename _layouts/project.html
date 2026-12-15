@@ -19,6 +19,7 @@ layout: portfolio
         {% if page.program %}<div><dt>{{ t.program }}</dt><dd>{{ page.program }}</dd></div>{% endif %}
         {% if page.funding %}<div><dt>{{ t.funding }}</dt><dd><strong>{{ page.funding }}</strong></dd></div>{% endif %}
         {% if project.stack %}<div><dt>{{ t.tech }}</dt><dd>{{ project.stack | join: ' · ' }}</dd></div>{% endif %}
+        {% if project.repo %}<div><dt>{{ t.repo }}</dt><dd><a href="{{ project.repo }}">{{ project.repo | remove: 'https://' }} {% include icon.html name="external" %}</a></dd></div>{% endif %}
       </dl>
     </header>
     {% if project.image %}
