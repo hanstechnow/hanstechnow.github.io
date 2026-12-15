@@ -1,0 +1,7 @@
+{% assign grant = include.work %}
+<strong>{{ grant.role }}</strong> · {% unless include.card %}{{ t.types.grant }} · {% endunless %}
+{% if grant.lang == 'zh' %}
+  获资助 {{ grant.funding }}<br>获{{ grant.program }}立项
+{% else %}
+  {{ grant.funding }} in funding<br>{{ grant.program }}
+{% endif %}

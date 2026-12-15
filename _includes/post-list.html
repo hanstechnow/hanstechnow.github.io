@@ -1,0 +1,16 @@
+{% assign notes = site.posts | where: 'lang', page.lang %}
+{% if include.project %}{% assign notes = notes | where: 'project', include.project %}{% endif %}
+{% if notes.size > 0 %}
+  {% if include.project %}<h2>{{ t.related }}</h2>{% endif %}
+  <div class="notes">
+  {% for note in notes limit:include.limit %}
+    {% assign parent = site.data.projects | where: 'key', note.project | first %}
+    <a href="{{ note.url | relative_url }}" class="note">
+      <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%Y.%m.%d' }}</time>
+      <div><h3>{{ note.title }}</h3><p>{{ note.summary }}</p></div>
+      {% if parent %}<span>{{ parent.name }}</span>{% endif %}
+      {% include icon.html name="arrow" %}
+    </a>
+  {% endfor %}
+  </div>
+{% endif %}

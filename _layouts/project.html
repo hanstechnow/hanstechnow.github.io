@@ -1,0 +1,37 @@
+---
+layout: portfolio
+---
+{% assign lang = page.lang %}
+{% assign t = site.data.labels[lang] %}
+{% assign base = '/projects/' %}
+{% if lang == 'en' %}{% assign base = '/en/projects/' %}{% endif %}
+{% assign project = site.data.projects | where: 'key', page.key | first %}
+<article class="case">
+  <div class="case-shell">
+    <a class="back" href="{{ base | relative_url }}">{% include icon.html name="back" %}{{ t.projects }}</a>
+    <header class="case-head">
+      <div class="eyebrow">{{ t.types[project.type] }}{% if project.period %} · {{ project.period }}{% endif %}</div>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<div class="case-sub">{{ page.subtitle }}</div>{% endif %}
+      <p class="lead">{{ page.summary }}</p>
+      <dl class="case-meta">
+        <div><dt>{{ t.contribution }}</dt><dd>{{ page.role }}</dd></div>
+        {% if page.program %}<div><dt>{{ t.program }}</dt><dd>{{ page.program }}</dd></div>{% endif %}
+        {% if page.funding %}<div><dt>{{ t.funding }}</dt><dd><strong>{{ page.funding }}</strong></dd></div>{% endif %}
+        {% if project.stack %}<div><dt>{{ t.tech }}</dt><dd>{{ project.stack | join: ' · ' }}</dd></div>{% endif %}
+      </dl>
+    </header>
+    {% if project.image %}
+    <figure class="case-media">
+      <img src="{{ project.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">
+      {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </div>
+  <div class="prose">
+    {% if project.paper %}{% include publication.html %}{% endif %}
+    {{ content }}
+    {% if page.key == "alayavis" %}{% include trace.html %}{% endif %}
+  </div>
+  <aside class="case-aside">{% include post-list.html project=page.key limit=3 %}</aside>
+</article>

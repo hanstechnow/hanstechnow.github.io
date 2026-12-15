@@ -1,0 +1,84 @@
+---
+layout: portfolio
+---
+{% assign lang = page.lang %}
+{% assign t = site.data.labels[lang] %}
+{% assign cv = site.data.resume[lang] %}
+{% assign works = site.projects | where: 'lang', lang %}
+<article class="cv">
+  <div class="cv-head">
+    <img class="portrait" src="{{ site.author.avatar | relative_url }}" width="82" height="82" alt="{{ t.name }}">
+    <div><h1>{{ t.name }} <span>{{ t.focus }}</span></h1>
+      <div class="cv-links">
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        <a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a>
+        <a href="{{ site.author.scholat }}">{% if lang == 'zh' %}学者网{% else %}SCHOLAT{% endif %}</a>
+      </div>
+    </div>
+    <button class="button" type="button" onclick="window.print()">{% include icon.html name="print" %}{{ t.print }}</button>
+  </div>
+  <section id="education">
+    <h2>{{ cv.education }}</h2>
+    <div>
+      {% for school in site.data.resume.education %}
+      {% assign line = school[lang] %}
+      <div class="entry">
+        <div class="row"><h3><a href="{{ school.url }}">{{ line[0] }}</a></h3><span>{{ line[2] }}</span></div>
+        <p>{{ line[1] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section id="experience">
+    <h2>{{ cv.experience }}</h2>
+    <div>
+      {% assign internship = works | where: 'key', 'alayavis' | first %}
+      <div class="row"><h3><a href="{{ internship.url | relative_url }}">{{ cv.employer }} · {{ cv.position }} {% include icon.html name="external" %}</a></h3><span>{{ cv.period }}</span></div>
+      <p>{{ cv.summary }}</p>
+    </div>
+  </section>
+  <section id="projects">
+    <h2>{{ cv.projects }}</h2>
+    <div>
+      {% for work in works %}
+      {% if work.program %}
+      <div class="entry">
+        <h3><a href="{{ work.url | relative_url }}">{{ work.title }} {% include icon.html name="external" %}</a></h3>
+        <p>{% include grant-summary.html work=work %}</p>
+      </div>
+      {% endif %}
+      {% endfor %}
+      {% assign diagnostic = site.posts | where: 'lang', page.lang | where: 'demo', 'agent' | first %}
+      <div class="entry">
+        <h3><a href="{{ diagnostic.url | relative_url }}">{{ cv.demo }} {% include icon.html name="external" %}</a></h3>
+        <p>{% if lang == "zh" %}用合成数据模拟模型调用、并行工具执行和超时重试。通过交互时间轴逐个查看 Span，区分单次尝试失败和整体请求完成，解释重试带来的额外延迟。{% else %}An interactive timeline built with synthetic data. Compare normal and retry scenarios, inspect model and tool spans, and identify where a timeout delays the response.{% endif %}</p>
+      </div>
+      {% for item in site.data.projects %}
+      {% if cv[item.key] %}
+      {% assign work = works | where: 'key', item.key | first %}
+      <div class="entry">
+        <h3><a href="{{ work.url | relative_url }}">{{ work.title }}{% if work.subtitle %} · {{ work.subtitle }}{% endif %} {% include icon.html name="external" %}</a></h3>
+        <p>{{ cv[item.key] }}</p>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  <section id="publications">
+    <h2>{{ cv.publications }}</h2>
+    {% assign project = site.data.projects | where: 'key', 'heartlang' | first %}
+    {% include publication.html %}
+  </section>
+  <section id="honors">
+    <h2>{{ cv.honors }}</h2>
+    <ul>
+      {% for honor in site.data.resume.honors %}
+      <li><span>{{ honor.year }}</span>{% if honor.url %}<a href="{{ honor.url }}">{{ honor[lang] }} {% include icon.html name="external" %}</a>{% else %}{{ honor[lang] }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h2>{{ cv.skills }}</h2>
+    <div>Python · FastAPI · Redis · WebSocket · C++ · TypeScript · Vue 3 · ECharts · Git</div>
+  </section>
+</article>

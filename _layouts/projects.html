@@ -1,0 +1,7 @@
+---
+layout: portfolio
+---
+{% assign t = site.data.labels[page.lang] %}
+<div class="page-title"><h1>{{ page.title }}</h1></div>
+<section class="block"><h2>{{ t.engineering }}</h2>{% include project-grid.html group="engineering" %}</section>
+<section class="block"><h2>{{ t.research }}</h2>{% include project-grid.html group="research" style="list" %}</section>

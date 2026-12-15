@@ -1,0 +1,37 @@
+# Optional real media slot per project:
+#   image: /images/projects/your-real-screenshot.png
+# Leave `image` unset to render clean typography cards without placeholder illustrations.
+
+- key: alayavis
+  group: engineering
+  name: AlayaVis
+  type: engineering
+  featured: true
+  period: "2026.01"
+  stack: [FastAPI, Redis, WebSocket, Vue 3, TypeScript, ECharts]
+- key: tradescore
+  group: engineering
+  name: TradeScore
+  type: personal
+  featured: true
+  stack: [Python, FastAPI, SQLite, Pandas, ECharts]
+- key: llm-reasoning
+  group: research
+  type: grant
+  featured: false
+  period: "2025"
+- key: microdoc
+  group: research
+  name: MicroDoc
+  type: research
+  period: "2023 – 2024"
+  stack: [Python, Transformer, MTCNN, PySide6]
+- key: heartlang
+  group: research
+  name: HeartLang
+  type: paper
+  period: "2024"
+  stack: [ECG, Transformer]
+  paper: "Reading Your Heart: Learning ECG Words and Sentences via Pre-training ECG Language Model"
+  venue: "KDD 2024 · AIDSH Workshop"
+  link: "https://openreview.net/forum?id=sdczcOS3n9"

@@ -6,8 +6,13 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Sichao Huang(黄思潮) - HomePage"
-description              : "Undergraduate Student in SCNU"
+url: "https://hanstechnow.github.io"
+collections:
+  projects:
+    output: true
+    permalink: /projects/:path/
+title                    : "Sichao Huang (黄思潮)"
+description              : "Master’s student in Artificial Intelligence at Beijing Institute of Technology"
 repository               : "hanstechnow/hanstechnow.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -21,14 +26,15 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 
 # Site Author
 author:
-  name             : "Huang Sichao"
+  name             : "Sichao Huang"
+  name_zh          : "黄思潮"
   avatar           : "images/android-chrome-512x512.png"
-  bio              : "South China Normal University"
-  location         : "GuangZhou, China"
+  bio              : "Beijing Institute of Technology"
+  location         :
   employer         :
   pubmed           : 
-  googlescholar    : "https://www.scholat.com/huangsichao"
-  email            : "huangsichao@m.scnu.edu.cn"
+  scholat          : "https://www.scholat.com/huangsichao"
+  email            : "huangsc@bit.edu.cn"
   researchgate     :  # e.g., "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :
@@ -43,7 +49,7 @@ author:
   instagram        :
   impactstory      : # e.g., "https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
-  linkedin         : "Sichao Huang"
+  linkedin         :
   dblp             : # e.g., "https://dblp.org/pid/xx/xxxx.html"
   orcid            : # e.g., "https://orcid.org/xxxx"
   pinterest        :
@@ -66,6 +72,8 @@ include:
   - files
 exclude:
   - docs
+  - .idea
+  - run_server.sh
   - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -124,8 +132,7 @@ defaults:
       path: ""
       type: pages
     values:
-      layout: default
-      author_profile: true
+      layout: portfolio
 
 
 # Sass/SCSS

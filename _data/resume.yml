@@ -1,0 +1,56 @@
+education:
+  - url: https://english.bit.edu.cn/
+    zh: [北京理工大学, 人工智能 · 硕士在读, 2025.09 – 2028.06（预计）]
+    en: [Beijing Institute of Technology, Master’s in Artificial Intelligence, Sep 2025 – Jun 2028 (expected)]
+  - url: https://english.scnu.edu.cn/
+    zh: [华南师范大学, 软件工程 · 本科 · 创新奖学金, 2021.09 – 2025.06]
+    en: [South China Normal University, Bachelor’s in Software Engineering · Innovation Scholarship, Sep 2021 – Jun 2025]
+honors:
+  - year: 2026
+    zh: 北京理工大学研究生学业奖学金特等奖
+    en: Special Prize, Graduate Academic Scholarship, Beijing Institute of Technology
+  - year: 2025
+    zh: 北京理工大学研究生学业奖学金一等奖
+    en: First Prize, Graduate Academic Scholarship, Beijing Institute of Technology
+  - year: 2025
+    zh: 华南师范大学第十一届“挑战杯”校赛一等奖
+    en: First Prize, 11th Challenge Cup at South China Normal University
+    url: https://statics.scnu.edu.cn/pics/xtw/2025/0411/1744368092953308.pdf#page=5
+  - year: 2024
+    zh: 中国机器人及人工智能大赛全国一等奖
+    en: National First Prize, China Robot and Artificial Intelligence Competition
+  - year: 2023
+    zh: 全国大学生数字媒体科技作品及创意竞赛全国总决赛一等奖
+    en: National First Prize, College Student Digital Media Technology and Creativity Competition
+  - year: 2023
+    zh: 网络技术挑战赛全国总决赛二等奖
+    en: National Second Prize, Network Technology Challenge
+  - year: 2022
+    zh: 中国高校计算机大赛网络技术挑战赛全国总决赛二等奖
+    en: National Second Prize, China Collegiate Computing Contest, Network Technology Challenge
+zh:
+  education: 教育背景
+  experience: 实习经历
+  projects: 项目经历
+  publications: 论文
+  honors: 部分荣誉
+  skills: 技术能力
+  employer: 太昊信息
+  position: 全栈开发实习生
+  period: 2026.01
+  summary: 带领三人小组开发 AlayaVis 监控平台，协调跨组接口联调。负责订阅 Redis Pub/Sub 事件，通过 WebSocket 将推理链路实时推送到前端，用 Vue 3 和 ECharts 展示模块拓扑与调用耗时。修复 Redis 路由问题，将页面从模拟数据切换到真实事件流。
+  tradescore: 独立开发跨券商交易复盘系统。统一两种券商报表，用 FIFO 还原成交批次，分别核对费用、分红与持仓成本，并可视化回撤和基准表现。
+  demo: Agent 调用链分析 · 本站交互演示
+en:
+  education: Education
+  experience: Experience
+  projects: Projects
+  publications: Publication
+  honors: Selected honors
+  skills: Skills
+  employer: Taihao Information
+  position: Full-stack development intern
+  period: Jan 2026
+  summary: Led a team of three building AlayaVis. Implemented Redis Pub/Sub subscriptions and a WebSocket server to stream trace and span events to a Vue 3 and ECharts service map. Fixed a Redis routing issue to switch the dashboard from mock data to live inference traces.
+  tradescore: Built a trade analysis tool for two brokerage statement formats. Matched lots using FIFO, reconciled fees, dividends and cost basis, and visualized drawdowns and benchmark comparisons.
+  demo: Agent trace analysis · Portfolio demo

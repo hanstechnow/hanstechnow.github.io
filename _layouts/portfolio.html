@@ -1,0 +1,50 @@
+<!doctype html>
+{% assign lang = page.lang | default: 'zh' %}
+{% assign t = site.data.labels[lang] %}
+{% assign zh_path = page.url | replace_first: '/en/', '/' %}
+{% assign en_path = zh_path | prepend: '/en' %}
+{% if lang == 'en' %}
+  {% assign root = '/en' %}{% assign other_path = zh_path %}{% assign other = 'zh' %}
+{% else %}
+  {% assign root = '' %}{% assign other_path = en_path %}{% assign other = 'en' %}
+{% endif %}
+{% capture title %}{% unless page.section == 'home' %}{{ page.title }} · {% endunless %}{{ t.name }}{% if page.section == 'home' %} · {{ t.focus }}{% endif %}{% endcapture %}
+{% assign summary = page.summary | default: t.intro %}
+<html lang="{% if lang == 'zh' %}zh-CN{% else %}en{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ summary | escape }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ summary | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ zh_path | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_path | absolute_url }}">
+  <link rel="icon" href="{{ '/images/mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+</head>
+<body id="top">
+  <a class="skip" href="#main">{{ t.skip }}</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="{{ root | append: '/' | relative_url }}">
+        <img src="{{ '/images/mark.svg' | relative_url }}" alt="" width="32" height="32">
+        {{ site.author.name }}
+      </a>
+      <nav aria-label="{% if lang == 'zh' %}主导航{% else %}Main{% endif %}">
+        {% for link in site.data.navigation.main %}
+          <a href="{{ root | append: link.url | relative_url }}"{% if page.section == link.id %} aria-current="{% if page.url == link.url or zh_path == link.url %}page{% else %}true{% endif %}"{% endif %}>{{ link[lang] }}</a>
+        {% endfor %}
+      </nav>
+      <a class="language" lang="{{ other }}" hreflang="{{ other }}" href="{{ other_path | relative_url }}">{% include icon.html name="globe" %}{{ t.language }}</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">{{ content }}</main>
+  <footer class="wrap">
+    <span>© {{ site.time | date: '%Y' }} {{ t.name }}</span>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <a class="top" href="#top">{{ t.back }} {% include icon.html name="up" %}</a>
+  </footer>
+</body>
+</html>

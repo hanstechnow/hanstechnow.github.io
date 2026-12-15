@@ -1,0 +1,60 @@
+{% assign works = site.projects | where: 'lang', page.lang %}
+{% if include.style == 'list' %}
+<div class="project-list">
+  {% for item in site.data.projects %}
+    {% if include.featured and item.featured != true %}{% continue %}{% endif %}
+    {% if include.group and item.group != include.group %}{% continue %}{% endif %}
+    {% assign work = works | where: 'key', item.key | first %}
+    {% unless work %}{% continue %}{% endunless %}
+    <a class="project-row" href="{{ work.url | relative_url }}">
+      <div class="row-meta">
+        <span class="tag">{{ t.types[item.type] }}</span>
+        {% if item.period %}<span class="period">{{ item.period }}</span>{% endif %}
+      </div>
+      <div class="row-body">
+        <h3>{{ work.title }}</h3>
+        <p>{{ work.summary }}</p>
+        {% if item.stack or item.venue or work.funding %}
+        <div class="row-foot">
+          {% if item.venue %}<span>{{ item.venue }}</span>{% endif %}
+          {% if work.funding %}<span>{{ work.role }} · {{ work.funding }}</span>{% endif %}
+          {% if item.stack %}<span>{{ item.stack | join: ' · ' }}</span>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% include icon.html name="arrow" %}
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="project-grid">
+  {% for item in site.data.projects %}
+    {% if include.featured and item.featured != true %}{% continue %}{% endif %}
+    {% if include.group and item.group != include.group %}{% continue %}{% endif %}
+    {% assign work = works | where: 'key', item.key | first %}
+    {% unless work %}{% continue %}{% endunless %}
+    <a class="project-card" href="{{ work.url | relative_url }}">
+      {% if item.image %}
+      <div class="project-media">
+        <img src="{{ item.image | relative_url }}" alt="{{ work.image_alt | default: work.title }}" loading="lazy">
+      </div>
+      {% endif %}
+      <div class="card-meta">
+        <span class="tag">{{ t.types[item.type] }}</span>
+        {% if item.period %}<span class="period">{{ item.period }}</span>{% endif %}
+        {% include icon.html name="arrow" %}
+      </div>
+      <div class="card-head">
+        <h3>{{ work.title }}</h3>
+        {% if work.subtitle %}<div class="project-sub">{{ work.subtitle }}</div>{% endif %}
+      </div>
+      <p>{{ work.summary }}</p>
+      {% if item.stack %}
+      <ul class="stack-list">
+        {% for tech in item.stack %}<li>{{ tech }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </a>
+  {% endfor %}
+</div>
+{% endif %}

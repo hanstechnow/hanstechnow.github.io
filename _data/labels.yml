@@ -1,0 +1,72 @@
+zh:
+  name: 黄思潮
+  language: English
+  role: 北京理工大学 · 人工智能硕士在读
+  intro: 本科毕业于华南师范大学软件工程，目前在北理工读研。平时主要写后端服务和 AI / Agent 相关工程工具——从帮团队排查 Agent 耗时的实时监控，到给自己写跨券商交易复盘系统，喜欢把复杂系统里不好排查、算不清楚的问题做成顺手的工具。
+  focus: 后端开发 · AI / Agent 工程
+  cv: 查看简历
+  selected: 代表工程项目
+  all: 全部作品
+  latest: 最近文章
+  archive: 全部文章
+  more: 相关作品
+  related: 相关文章
+  research: 科研项目与论文
+  engineering: 工程项目
+  program: 立项计划
+  funding: 资助金额
+  period: 时间
+  skip: 跳到正文
+  projects: 作品集
+  writing: 博客
+  tech: 技术栈
+  contribution: 我的角色
+  print: 打印或保存 PDF
+  back: 回到顶部
+  facts_title: 个人概览
+  facts:
+    - label: 教育背景
+      value: 北理工 AI 硕士在读 · 华南师大软工本科
+    - label: 近期实习
+      value: 太昊信息 · 全栈开发实习生（AlayaVis 三人组长）
+    - label: 主要技术
+      value: Python · FastAPI · Redis · WebSocket · C++ · Vue 3
+    - label: 关注方向
+      value: 后端开发、实时事件流、Agent 可观测性与效率工具
+  types: { grant: 重点项目, engineering: 实习项目, research: 本科科研, paper: 学术论文, personal: 独立开发 }
+en:
+  name: Sichao Huang
+  language: 中文
+  role: Master’s student in AI · Beijing Institute of Technology
+  intro: Software Engineering graduate from SCNU, now pursuing a Master’s in AI at BIT. I focus on backend development and AI/Agent engineering—from live trace monitoring for multi-module agents to personal trade reconciliation tools. I like turning messy debugging and data problems into clear, reliable software.
+  focus: Backend Development · AI & Agent Systems
+  cv: View résumé
+  selected: Featured Engineering Work
+  all: All projects
+  latest: Recent writing
+  archive: All posts
+  more: Related project
+  related: Related writing
+  research: Research & Publications
+  engineering: Engineering Projects
+  program: Program
+  funding: Funding
+  period: Period
+  skip: Skip to content
+  projects: Projects
+  writing: Blog
+  tech: Stack
+  contribution: Role
+  print: Print / Save PDF
+  back: Back to top
+  facts_title: Snapshot
+  facts:
+    - label: Education
+      value: M.S. in AI @ BIT · B.Eng. in Software Engineering @ SCNU
+    - label: Recent
+      value: Full-stack Intern @ Taihao Information (AlayaVis lead)
+    - label: Core Stack
+      value: Python · FastAPI · Redis · WebSocket · C++ · Vue 3
+    - label: Interests
+      value: Backend services, event streaming, agent observability & dev tools
+  types: { grant: Key Project, engineering: Internship, research: Undergrad Research, paper: Paper, personal: Side Project }
