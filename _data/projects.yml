@@ -2,6 +2,17 @@
 #   image: /images/projects/your-real-screenshot.png
 # Leave `image` unset to render clean typography cards without placeholder illustrations.
 
+- key: alayajet-maas
+  group: engineering
+  name: AlayaJet-MaaS
+  type: engineering
+  featured: true
+  period: "2026.12"
+  stack: [Go, Python SDK, Web Fetch, PaddleOCR-VL, OvisOCR3]
+  fetch_timings_ms:
+    - { page: Python, first: 326, headers: 178, repeat: 320 }
+    - { page: PaddleOCR, first: 6637, headers: 6500, repeat: 327 }
+    - { page: Go, first: 6242, headers: 6056, repeat: 273 }
 - key: alayavis
   group: engineering
   name: AlayaVis

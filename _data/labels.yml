@@ -2,7 +2,7 @@ zh:
   name: 黄思潮
   language: English
   role: 北京理工大学 · 人工智能硕士在读
-  intro: 本科毕业于华南师范大学软件工程，目前在北理工读研。平时主要写后端服务和 AI / Agent 工程系统——从实习时带队做的实时推理链路监控，到自己持续迭代的本地量化复盘与多 Agent 投研平台，喜欢把复杂系统里不好排查、算不清楚的问题做成可靠顺手的工具。
+  intro: 本科毕业于华南师范大学软件工程，目前在北理工读研。我关注 Agent 调用工具时，时间花在哪一步、结果能否核实。在太昊信息实习期间，我带队做过推理链路监控，近期为 AlayaJet-MaaS 开发网页读取和文档识别工具。业余时间我也在持续迭代自己的多 Agent 投研平台 TradeScore。
   focus: 后端开发 · AI / Agent 工程
   cv: 查看简历
   selected: 代表工程项目
@@ -29,9 +29,9 @@ zh:
     - label: 教育背景
       value: 北理工 AI 硕士在读 · 华南师大软工本科
     - label: 近期实习
-      value: 太昊信息 · 全栈开发实习生（AlayaVis 三人组长）
+      value: 太昊信息 · AlayaJet-MaaS 后端开发
     - label: 主要技术
-      value: Python · FastAPI · Redis · WebSocket · C++ · Vue 3
+      value: Go · Python · FastAPI · Redis · WebSocket · C++ · Vue 3
     - label: 关注方向
       value: 后端开发、实时事件流、Agent 可观测性与效率工具
   types: { grant: 重点项目, engineering: 实习项目, research: 本科科研, paper: 学术论文, personal: 独立开发 }
@@ -39,7 +39,7 @@ en:
   name: Sichao Huang
   language: 中文
   role: Master’s student in AI · Beijing Institute of Technology
-  intro: Software Engineering graduate from SCNU, now pursuing a Master’s in AI at BIT. I focus on backend services and AI/Agent engineering—from leading a live inference trace dashboard during my internship to iterating on my own local-first quant review and multi-agent research platform. I like turning messy debugging and data problems into reliable software.
+  intro: I’m pursuing a master’s in AI at BIT after studying software engineering at SCNU. I’m interested in how agents use tools, where requests slow down and how to verify the results. At Taihao Information, I led a team building an inference trace dashboard and later developed web retrieval and document tools for AlayaJet-MaaS. I also build TradeScore, a multi-agent research platform for reviewing my trades.
   focus: Backend Development · AI & Agent Systems
   cv: View résumé
   selected: Featured Engineering Work
@@ -66,9 +66,9 @@ en:
     - label: Education
       value: M.S. in AI @ BIT · B.Eng. in Software Engineering @ SCNU
     - label: Recent
-      value: Full-stack Intern @ Taihao Information (AlayaVis lead)
+      value: Backend intern at Taihao Information · AlayaJet-MaaS
     - label: Core Stack
-      value: Python · FastAPI · Redis · WebSocket · C++ · Vue 3
+      value: Go · Python · FastAPI · Redis · WebSocket · C++ · Vue 3
     - label: Interests
       value: Backend services, event streaming, agent observability & dev tools
   types: { grant: Key Project, engineering: Internship, research: Undergrad Research, paper: Paper, personal: Side Project }

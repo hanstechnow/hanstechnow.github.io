@@ -1,0 +1,29 @@
+{% assign sample = site.data.projects | where: 'key', page.key | first %}
+<figure class="fetch-timings">
+  <table>
+    <caption>{% if page.lang == 'zh' %}网页读取耗时（毫秒）{% else %}Page retrieval time in milliseconds{% endif %}</caption>
+    <thead>
+      <tr>
+        {% if page.lang == 'zh' %}
+        <th scope="col">文档</th><th scope="col">首次读取</th><th scope="col">其中等待响应头</th><th scope="col">再次读取</th>
+        {% else %}
+        <th scope="col">Docs</th><th scope="col">First fetch</th><th scope="col">Of which, waiting for headers</th><th scope="col">Second fetch</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in sample.fetch_timings_ms %}
+      {% assign share = row.headers | times: 100.0 | divided_by: row.first | round: 1 %}
+      <tr>
+        <th scope="row">{{ row.page }}</th>
+        <td>{{ row.first }}</td>
+        <td>{{ row.headers }} <span>({{ share }}%)</span>
+          <div class="wait-track" aria-hidden="true"><div style="width:{{ share }}%"></div></div>
+        </td>
+        <td>{{ row.repeat }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <figcaption>{% if page.lang == 'zh' %}蓝条表示首次读取中等待上游响应头的时间占比。每个页面仅测两次。{% else %}Blue bars show the share of the first fetch spent waiting for upstream headers. Two requests per page.{% endif %}</figcaption>
+</figure>

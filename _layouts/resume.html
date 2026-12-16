@@ -32,9 +32,13 @@ layout: portfolio
   <section id="experience">
     <h2>{{ cv.experience }}</h2>
     <div>
-      {% assign internship = works | where: 'key', 'alayavis' | first %}
-      <div class="row"><h3><a href="{{ internship.url | relative_url }}">{{ cv.employer }} · {{ cv.position }} {% include icon.html name="external" %}</a></h3><span>{{ cv.period }}</span></div>
-      <p>{{ cv.summary }}</p>
+      {% for entry in cv.internships %}
+      {% assign internship = works | where: 'key', entry.key | first %}
+      <div class="entry">
+        <div class="row"><h3><a href="{{ internship.url | relative_url }}">{{ entry.title }} {% include icon.html name="external" %}</a></h3><span>{{ entry.period }}</span></div>
+        <p>{{ entry.summary }}</p>
+      </div>
+      {% endfor %}
     </div>
   </section>
   <section id="projects">
@@ -79,6 +83,6 @@ layout: portfolio
   </section>
   <section>
     <h2>{{ cv.skills }}</h2>
-    <div>Python · FastAPI · SQLite · Redis · WebSocket · Pandas / NumPy · C++ · TypeScript · Vue 3 · ECharts · Git</div>
+    <div>Go · Python · FastAPI · SQLite · Redis · WebSocket · Pandas / NumPy · C++ · TypeScript · Vue 3 · ECharts · Git</div>
   </section>
 </article>

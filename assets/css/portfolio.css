@@ -74,6 +74,7 @@ footer { gap:24px; min-height:110px; border-top:1px solid var(--line); margin-to
 .page-title~.block h2 { font-size:21px }
 
 .project-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px }
+.project-grid > .project-card:first-child:nth-last-child(odd) { grid-column:1 / -1 }
 .project-card {
   display:flex; flex-direction:column; padding:24px 26px; border:1px solid var(--line); border-radius:12px; background:#fff;
   transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease
@@ -169,6 +170,16 @@ footer { gap:24px; min-height:110px; border-top:1px solid var(--line); margin-to
 .prose table { width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums }
 .prose th,.prose td { text-align:left; padding:10px; line-height:1.55; border-bottom:1px solid var(--line) }
 .prose th { background:var(--paper) }
+.fetch-timings { margin:28px 0 }
+.fetch-timings table { margin:0 0 8px }
+.fetch-timings caption { text-align:left; font-weight:650; padding-bottom:10px }
+.fetch-timings th[scope="row"] { background:none; font-weight:600; white-space:nowrap }
+.fetch-timings td,.fetch-timings th:not(:first-child) { text-align:right }
+.fetch-timings td:nth-child(3),.fetch-timings th:nth-child(3) { width:35% }
+.fetch-timings span { color:var(--blue); white-space:nowrap }
+.wait-track { height:5px; background:#e2eafa; border-radius:4px; margin-top:4px }
+.wait-track div { height:100%; background:var(--blue); border-radius:inherit }
+.fetch-timings figcaption { color:var(--muted); font-size:13px; line-height:1.55 }
 .prose pre { overflow:auto; border-radius:10px; padding:22px; background:#162139; color:#fcfcff; font:14px/1.75 var(--mono) }
 .prose code { font:inherit; font-family:var(--mono) }
 .related { padding:20px 0; margin-top:30px; border-top:1px solid var(--line); width:100% }
@@ -296,20 +307,19 @@ footer { gap:24px; min-height:110px; border-top:1px solid var(--line); margin-to
 @media print {
   .mast,footer,.skip,button,.cv-head button,.cv .icon,.demo,.trace-lab { display:none }
   .wrap { width:100%; max-width:none }
-  .cv:lang(zh) { font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:11pt; line-height:1.45 }
-  .cv:lang(zh) section { padding:8px 0 }
-  .cv { margin:0; font-size:10pt; line-height:1.43 }
-  .cv-head { display:flex; gap:14px; margin-bottom:18px }
+  .cv:lang(zh) { font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-size:10.5pt; line-height:1.42 }
+  .cv { margin:0; font-size:10pt; line-height:1.35 }
+  .cv-head { display:flex; gap:14px; margin-bottom:12px }
   .cv .portrait { width:68px }
   .cv-head h1 { font-size:22pt }
   .cv-head h1 span { display:inline; font-size:12pt; margin-left:6px }
   .cv-links { font-size:9.5pt }
-  .cv section { grid-template-columns:18% 1fr; gap:14px; padding:10px 0 }
+  .cv section { grid-template-columns:17% 1fr; gap:12px; padding:6px 0 }
   .cv h2 { font-size:12pt }
   .cv h3 { font-size:11pt }
   .cv p { margin-top:3px }
   .cv .row { flex-direction:row; align-items:center; gap:6px }
-  .cv .entry+.entry { margin-top:10px }
+  .cv .entry+.entry { margin-top:6px }
   .cv li { margin-bottom:2px }
   .cv a { color:inherit }
 }
